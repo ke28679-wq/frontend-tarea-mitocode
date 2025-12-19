@@ -1,0 +1,77 @@
+<button matButton="filled" (click)="abrirModal()">Agregar Reservacion</button>
+<mat-card class="example-card" appearance="outlined">
+    <table mat-table [dataSource]="datareservation" class="mat-elevation-z8">
+
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+        </ng-container>
+
+        <!-- Number -->
+        <ng-container matColumnDef="customerName">
+            <th mat-header-cell *matHeaderCellDef>Nombre del cliente</th>
+            <td mat-cell *matCellDef="let row">{{ row.customerName }}</td>
+        </ng-container>
+
+        <!-- Type -->
+        <ng-container matColumnDef="checkInDate">
+            <th mat-header-cell *matHeaderCellDef>Fecha de registro</th>
+            <td mat-cell *matCellDef="let row">{{ row.checkInDate }}</td>
+        </ng-container>
+
+        <!-- Price -->
+        <ng-container matColumnDef="checkOutDate">
+            <th mat-header-cell *matHeaderCellDef>Fecha de salida</th>
+            <td mat-cell *matCellDef="let row">{{ row.checkOutDate }}</td>
+        </ng-container>
+
+
+
+        <!-- HEADER -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <!-- ROWS -->
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+</mat-card>
+
+<ng-template #modalReserva>
+    <h2 mat-dialog-title>Nueva Reservación</h2>
+    <div [formGroup]="formReservation">
+        <mat-form-field class="full-width">
+            <mat-label>Cliente</mat-label>
+            <input matInput placeholder="Ejem. Kevin Andre" formControlName="customerName">
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+            <mat-label>Fecha ingreso</mat-label>
+            <input matInput type="date" placeholder="Ejem. 15-12-2024" value="Sushi" formControlName="checkInDate">
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+            <mat-label>Fecha salida</mat-label>
+            <input matInput type="date" placeholder="Ejem. 17-12-2024" value="Sushi" formControlName="checkOutDate">
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+            <mat-label>Habitación</mat-label>
+
+            <mat-select formControlName="roomId">
+                @for (room of datarooms; track room.id) {
+                <mat-option [value]="room.id">
+                    Hab. {{ room.number }} - {{ room.type }}
+                </mat-option>
+                }
+            </mat-select>
+
+        </mat-form-field>
+    </div>
+    <div mat-dialog-actions align="end">
+        <button mat-button (click)="cerrarModal()">Cancelar</button>
+        <button mat-raised-button color="primary" (click)="guardar()">Guardar</button>
+    </div>
+
+</ng-template>
